@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>StudioPanel — подключение</title><link rel="stylesheet" href="../style.css"></head><body><main>
+<h1 data-en="Connect this device">Подключить это устройство</h1>
+<p class="dim" id="pc"></p>
+<div class="step"><b>1</b><div>
+  <h2 data-en="Install the app">Установите приложение</h2>
+  <div id="android" hidden><a class="btn main" data-file="StudioPanel.apk" href="#" data-en="Download for Android">Скачать для Android</a>
+    <p class="dim" style="margin-top:12px" data-en="Open the downloaded file and tap Install. If Android asks, allow installing from this browser.">Откройте скачанный файл и нажмите «Установить». Если Android спросит, разрешите установку из этого браузера.</p></div>
+  <div id="ios" hidden><p data-en="The iPhone and iPad app is not in the App Store yet. If you were given a test version, go to step 2.">Приложения для iPhone и iPad пока нет в App Store. Если вам дали пробную версию, переходите к шагу 2.</p></div>
+  <div id="other" hidden><p data-en="Open this page on the phone or tablet that will be the panel.">Откройте эту страницу на телефоне или планшете, который будет пультом.</p></div>
+  <p class="dim" data-en="Already installed? Go to step 2.">Уже установлено? Сразу шаг 2.</p>
+</div></div>
+<div class="step"><b>2</b><div>
+  <h2 data-en="Connect">Подключитесь</h2>
+  <div id="ok" hidden><a class="btn main" id="open" href="#" data-en="Open and connect">Открыть и подключить</a>
+    <p class="dim" style="margin-top:12px"><span data-en="If nothing happens, open the app yourself and enter the code:">Если ничего не произошло, откройте приложение сами и введите код:</span><br><code id="code"></code></p></div>
+  <p id="bad" hidden data-en="There is no connection data in this link. Scan the QR code from the StudioPanel window on the computer again.">В этой ссылке нет данных для подключения. Отсканируйте QR-код из окна StudioPanel на компьютере ещё раз.</p>
+  <p class="dim" data-en="The phone and the computer must be on the same Wi-Fi.">Телефон и компьютер должны быть в одной сети Wi‑Fi.</p>
+</div></div>
+</main><script src="../lang.js"></script><script>
+// Данные приходят после «#» — на сайт они не отправляются
+(function () {
+  var q = new URLSearchParams(location.hash.slice(1)), h = q.get('h') || '', k = q.get('k') || '', n = q.get('n') || '', $ = function (i) { return document.getElementById(i); };
+  var ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  $(/Android/.test(ua) ? 'android' : ios ? 'ios' : 'other').hidden = false;
+  if (/^[\d.]+(:\d+)?$/.test(h) && /^\d{6}$/.test(k)) {
+    $('ok').hidden = false; $('code').textContent = k.slice(0, 3) + ' ' + k.slice(3); $('open').href = 'studiopanel://pair?h=' + encodeURIComponent(h) + '&k=' + k;
+    if (n) $('pc').textContent = (document.documentElement.lang === 'en' ? 'Computer: ' : 'Компьютер: ') + n;
+  } else $('bad').hidden = false;
+  addEventListener('hashchange', function () { location.reload(); });
+})();
+</script></body></html>
